@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE VAULT (Plain View) — Dev Patel | Security-Minded Portfolio</title>
+  <meta name="description" content="Accessible plain view of Dev Patel's security-minded portfolio: projects, skills clearance levels, certificates, education, and contact details.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="vault-header">
+    <div class="vault-header-inner">
+      <div class="brand-group">
+        <a class="nav-pill" href="../../" aria-label="Choose another channel on the main screen">
+          <span aria-hidden="true">←</span> Choose another channel
+        </a>
+        <a class="nav-pill nav-pill--game" href="../" aria-label="Play Crack the Vault interactive game">
+          Play Crack the Vault <span aria-hidden="true">→</span>
+        </a>
+        <span class="channel-badge">CH 02 // THE VAULT</span>
+      </div>
+      <nav class="vault-nav" aria-label="Primary sections">
+        <a href="#case-files">Case Files</a>
+        <a href="#clearance">Clearance</a>
+        <a href="#keycards">Keycards</a>
+        <a href="#dossier">Dossier</a>
+        <a href="#secure-channel" class="nav-cta">Secure Channel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="eyebrow">CH 02 // SECURITY-MINDED BUILDER — PLAIN VIEW</div>
+        <h1 id="hero-title" class="hero-title">Security-minded engineering, built with trust in mind.</h1>
+        <p id="hero-identity" class="hero-identity"></p>
+        <p id="hero-summary" class="hero-summary"></p>
+        <div id="hero-meta" class="meta-row"></div>
+        <div class="hero-actions">
+          <a href="#case-files" class="btn btn-primary">Inspect Case Files</a>
+          <a href="#secure-channel" class="btn btn-green">Open Secure Channel</a>
+          <a id="hero-resume-link" href="../../resume/Dev_Patel_Resume.pdf" download="Dev_Patel_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Download résumé ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-files" class="section" aria-labelledby="cases-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-code">01 // DECLASSIFIED BUILDS</span>
+          <h2 id="cases-heading" class="section-title">CASE FILES</h2>
+          <p class="section-subtitle">Projects loaded directly from verified data. Security-minded and systems builds appear first.</p>
+        </div>
+        <div id="projects-grid" class="cases-grid"></div>
+      </div>
+    </section>
+
+    <section id="clearance" class="section" aria-labelledby="clearance-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-code">02 // SKILL CLEARANCE</span>
+          <h2 id="clearance-heading" class="section-title">CLEARANCE LEVELS</h2>
+          <p class="section-subtitle">Tools and fundamentals grouped honestly across four levels.</p>
+        </div>
+        <div id="skills-grid" class="clearance-grid"></div>
+      </div>
+    </section>
+
+    <section id="keycards" class="section" aria-labelledby="keycards-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-code">03 // CREDENTIALS</span>
+          <h2 id="keycards-heading" class="section-title">KEYCARDS &amp; COURSEWORK</h2>
+        </div>
+        <div id="certs-grid" class="keycards-grid"></div>
+      </div>
+    </section>
+
+    <section id="dossier" class="section" aria-labelledby="dossier-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-code">04 // BACKGROUND</span>
+          <h2 id="dossier-heading" class="section-title">DOSSIER</h2>
+        </div>
+        <div class="dossier-grid">
+          <div id="timeline-box" class="dossier-box"></div>
+          <aside class="dossier-box">
+            <h3 class="box-title">WORKING PRINCIPLES</h3>
+            <ul id="notes-list" class="notes-list"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="secure-channel" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="secure-panel">
+          <span class="section-code">05 // DIRECT CONTACT</span>
+          <h2 id="contact-heading" class="section-title">SECURE CHANNEL</h2>
+          <p id="contact-note" class="section-subtitle" style="margin-bottom:18px;"></p>
+          <div id="contact-actions" class="hero-actions"></div>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vault-footer">
+    <div class="container footer-inner">
+      <span id="footer-identity" class="mono-muted">DEV PATEL // THE VAULT</span>
+      <div class="footer-links">
+        <a class="nav-pill nav-pill--game" href="../">Play Crack the Vault →</a>
+        <a class="nav-pill" href="../../">← Choose another channel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

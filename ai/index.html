@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIND FOUNDRY: Build-a-Robot — Dev Patel | AI Portfolio</title>
+  <meta name="description" content="MIND FOUNDRY: Build-a-Robot — Interactive 2D robotics lab portfolio by Dev Patel. Assemble UNIT-DEV-01 to explore AI projects, skills, and credentials.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#factory-main">Skip to factory floor</a>
+
+  <!-- Always-visible top HUD -->
+  <header class="hud-bar" role="banner">
+    <div class="hud-left">
+      <a class="hud-pill" href="../" aria-label="Choose another channel on the main screen">
+        <span aria-hidden="true">←</span> Choose another channel
+      </a>
+      <a class="hud-pill hud-pill--plain" href="./plain/">Skip game: plain view</a>
+    </div>
+
+    <div class="hud-center" aria-live="polite">
+      <span class="power-label" id="power-label">POWER 0/10</span>
+      <div class="power-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="power-label" id="power-track">
+        <div class="power-fill" id="power-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="mute-btn" class="hud-pill hud-btn" type="button" aria-pressed="true" aria-label="Toggle sound">
+        <span id="mute-icon" aria-hidden="true">🔇</span>
+        <span id="mute-text">Sound: OFF</span>
+      </button>
+      <button id="reduce-btn" class="hud-pill hud-btn" type="button" aria-pressed="false">
+        Reduce effects
+      </button>
+    </div>
+  </header>
+
+  <!-- Boot Screen Overlay -->
+  <section id="boot-screen" class="boot-screen" role="dialog" aria-modal="true" aria-labelledby="boot-terminal-text">
+    <div class="boot-card">
+      <div class="boot-card-top">
+        <span class="boot-led" aria-hidden="true"></span>
+        <span class="boot-code">UNIT-DEV-01 // LAB BOOTLOADER</span>
+      </div>
+      <h1 class="boot-title">MIND FOUNDRY</h1>
+      <p id="boot-terminal-text" class="boot-terminal-line" aria-live="polite"></p>
+      <p class="boot-sub">Assemble UNIT-DEV-01 on the factory floor by installing parts from the conveyor belt.</p>
+      <div class="boot-actions">
+        <button id="boot-start-btn" class="btn btn-primary boot-start-btn" type="button">Tap to start</button>
+        <a class="btn btn-ghost" href="./plain/">Skip game: plain view</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 2D Factory Floor -->
+  <main id="factory-main" class="factory-main">
+    <canvas id="factory-bg" class="factory-bg" aria-hidden="true"></canvas>
+
+    <div id="factory-stage" class="factory-stage">
+      <!-- Workbench + UNIT-DEV-01 -->
+      <section class="workbench-zone" aria-label="UNIT-DEV-01 Assembly Workbench">
+        <div class="unit-status-bar">
+          <span class="unit-badge">UNIT-DEV-01</span>
+          <span id="unit-hint" class="unit-hint">Drag, tap, or Tab + Enter a part below to install.</span>
+          <button id="open-finale-btn" class="btn btn-small btn-primary" type="button" hidden>View Full Signal</button>
+        </div>
+
+        <div id="robot-dropzone" class="robot-dropzone" tabindex="0" role="button" aria-label="UNIT-DEV-01 workbench drop zone. Select a part and tap or press Enter here to install.">
+          <div id="speech-bubble" class="speech-bubble" hidden role="status" aria-live="polite">
+            <span id="speech-text"></span>
+          </div>
+
+          <svg id="unit-robot" class="unit-robot" viewBox="0 0 380 390" role="img" aria-label="UNIT-DEV-01 chassis on factory workbench">
+            <defs>
+              <linearGradient id="chassisBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1b2636"/>
+                <stop offset="100%" stop-color="#0e1520"/>
+              </linearGradient>
+              <linearGradient id="visorDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#081018"/>
+                <stop offset="100%" stop-color="#0d1c27"/>
+              </linearGradient>
+              <pattern id="hazardStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="6" height="12" fill="#ff6a1a" fill-opacity="0.75"/>
+                <rect x="6" width="6" height="12" fill="#182230"/>
+              </pattern>
+              <filter id="partBloom" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Workbench Platform -->
+            <rect x="44" y="344" width="292" height="18" rx="6" fill="#162130" stroke="#2ee6d6" stroke-opacity="0.45" stroke-width="2"/>
+            <rect x="74" y="362" width="24" height="22" rx="4" fill="#111924"/>
+            <rect x="282" y="362" width="24" height="22" rx="4" fill="#111924"/>
+
+            <!-- BACKPACK SLOT (DevBoard) -->
+            <g class="robot-part" data-part="backpack">
+              <rect class="slot-outline" x="238" y="176" width="46" height="92" rx="10"/>
+              <g class="part-solid">
+                <rect x="238" y="176" width="46" height="92" rx="10" fill="#152233" stroke="var(--robot-accent)" stroke-width="2.5"/>
+                <rect x="247" y="190" width="28" height="14" rx="4" fill="#0b121b" stroke="var(--robot-accent)" stroke-width="1.2"/>
+                <circle cx="255" cy="222" r="5" fill="#ff6a1a"/>
+                <circle cx="270" cy="222" r="5" fill="var(--robot-accent)"/>
+                <line x1="248" y1="240" x2="274" y2="240" stroke="var(--robot-accent)" stroke-width="2"/>
+                <line x1="248" y1="250" x2="268" y2="250" stroke="#8b5cf6" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- LEGS SLOT (VisualDSA) -->
+            <g class="robot-part" data-part="legs">
+              <rect class="slot-outline" x="128" y="282" width="40" height="62" rx="8"/>
+              <rect class="slot-outline" x="212" y="282" width="40" height="62" rx="8"/>
+              <g class="part-solid">
+                <rect x="132" y="282" width="32" height="44" rx="7" fill="url(#chassisBody)" stroke="var(--robot-accent)" stroke-width="2.2"/>
+                <rect x="216" y="282" width="32" height="44" rx="7" fill="url(#chassisBody)" stroke="var(--robot-accent)" stroke-width="2.2"/>
+                <rect x="122" y="324" width="50" height="20" rx="8" fill="#162232" stroke="var(--robot-accent)" stroke-width="2.2"/>
+                <rect x="208" y="324" width="50" height="20" rx="8" fill="#162232" stroke="var(--robot-accent)" stroke-width="2.2"/>
+                <rect x="132" y="338" width="30" height="4" rx="2" fill="var(--robot-accent)" filter="url(#partBloom)"/>
+                <rect x="218" y="338" width="30" height="4" rx="2" fill="var(--robot-accent)" filter="url(#partBloom)"/>
+              </g>
+            </g>
+
+            <!-- Base Torso Chassis (always present) -->
+            <rect x="106" y="170" width="168" height="114" rx="22" fill="url(#chassisBody)" stroke="#2b3d54" stroke-width="2.5"/>
+            <rect x="124" y="188" width="132" height="78" rx="12" fill="#0b111a" stroke="#233246" stroke-width="1.8"/>
+            <text x="190" y="278" text-anchor="middle" fill="#6f849e" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.6">UNIT-DEV-01</text>
+
+            <!-- POWER CELLS SLOT (Skills) -->
+            <g class="robot-part" data-part="power">
+              <rect class="slot-outline" x="134" y="198" width="46" height="58" rx="8"/>
+              <g class="part-solid">
+                <rect x="134" y="198" width="46" height="58" rx="8" fill="#0d1824" stroke="var(--robot-accent)" stroke-width="2"/>
+                <rect x="142" y="208" width="30" height="8" rx="3" fill="var(--robot-accent)" filter="url(#partBloom)"/>
+                <rect x="142" y="220" width="30" height="8" rx="3" fill="var(--robot-accent)"/>
+                <rect x="142" y="232" width="30" height="8" rx="3" fill="#8b5cf6"/>
+                <rect x="142" y="244" width="30" height="6" rx="3" fill="#ff6a1a"/>
+              </g>
+            </g>
+
+            <!-- VOICE BOX SLOT (NeonTalk) -->
+            <g class="robot-part" data-part="voice">
+              <rect class="slot-outline" x="190" y="198" width="56" height="32" rx="7"/>
+              <g class="part-solid">
+                <rect x="190" y="198" width="56" height="32" rx="7" fill="#0d1824" stroke="var(--robot-accent)" stroke-width="2"/>
+                <rect class="voice-bar" x="199" y="210" width="5" height="12" rx="2" fill="var(--robot-accent)"/>
+                <rect class="voice-bar" x="208" y="205" width="5" height="18" rx="2" fill="#ff6a1a"/>
+                <rect class="voice-bar" x="217" y="208" width="5" height="14" rx="2" fill="var(--robot-accent)"/>
+                <rect class="voice-bar" x="226" y="204" width="5" height="20" rx="2" fill="#8b5cf6"/>
+                <rect class="voice-bar" x="235" y="211" width="5" height="10" rx="2" fill="var(--robot-accent)"/>
+              </g>
+            </g>
+
+            <!-- MEMORY CHIPS SLOT (Certificates) -->
+            <g class="robot-part" data-part="memory">
+              <rect class="slot-outline" x="190" y="236" width="56" height="20" rx="5"/>
+              <g class="part-solid">
+                <rect x="190" y="236" width="56" height="20" rx="5" fill="#101b29" stroke="#8b5cf6" stroke-width="1.8"/>
+                <rect x="197" y="241" width="8" height="10" rx="2" fill="var(--robot-accent)"/>
+                <rect x="209" y="241" width="8" height="10" rx="2" fill="#8b5cf6"/>
+                <rect x="221" y="241" width="8" height="10" rx="2" fill="var(--robot-accent)"/>
+                <rect x="233" y="241" width="8" height="10" rx="2" fill="#ff6a1a"/>
+              </g>
+            </g>
+
+            <!-- SHIELD ARM SLOT (Left Arm — SiftShield IN PROGRESS) -->
+            <g class="robot-part" data-part="shield">
+              <rect class="slot-outline" x="52" y="178" width="48" height="90" rx="12"/>
+              <g class="part-solid part-shield-arm">
+                <rect x="70" y="182" width="30" height="72" rx="12" fill="#172231" stroke="#ff6a1a" stroke-width="2.2"/>
+                <path d="M46 184 L82 184 L82 238 C82 254 64 266 64 266 C64 266 46 254 46 238 Z" fill="url(#hazardStripes)" stroke="#ff6a1a" stroke-width="2.4"/>
+                <text x="64" y="224" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">WIP</text>
+              </g>
+            </g>
+
+            <!-- HANDS SLOT (Right Arm — RetroScrape) -->
+            <g class="robot-part" data-part="hands">
+              <rect class="slot-outline" x="280" y="178" width="42" height="90" rx="12"/>
+              <g class="part-solid part-right-arm">
+                <rect x="280" y="182" width="28" height="66" rx="12" fill="url(#chassisBody)" stroke="var(--robot-accent)" stroke-width="2.2"/>
+                <path d="M282 250 L276 266 L286 270 M306 250 L312 266 L302 270" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="294" cy="252" r="7" fill="#131e2c" stroke="var(--robot-accent)" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- Neck -->
+            <rect x="168" y="152" width="44" height="18" rx="4" fill="#15202e" stroke="#2b3d54" stroke-width="2"/>
+
+            <!-- Head Chassis (always present) -->
+            <rect x="98" y="46" width="184" height="108" rx="26" fill="url(#chassisBody)" stroke="#2b3d54" stroke-width="2.5"/>
+            <rect x="114" y="62" width="152" height="76" rx="16" fill="url(#visorDark)" stroke="#233246" stroke-width="2"/>
+
+            <!-- ANTENNA SLOT (Litera) -->
+            <g class="robot-part" data-part="antenna">
+              <rect class="slot-outline" x="184" y="10" width="12" height="36" rx="6"/>
+              <g class="part-solid">
+                <line x1="190" y1="46" x2="190" y2="18" stroke="var(--robot-accent)" stroke-width="4" stroke-linecap="round"/>
+                <circle class="beacon-dot" cx="190" cy="14" r="7" fill="#ff6a1a" filter="url(#partBloom)"/>
+              </g>
+            </g>
+
+            <!-- BRAIN SLOT (NovaSift) -->
+            <g class="robot-part" data-part="brain">
+              <rect class="slot-outline" x="148" y="30" width="84" height="26" rx="10"/>
+              <g class="part-solid">
+                <rect x="148" y="32" width="84" height="22" rx="11" fill="#1b1438" stroke="#8b5cf6" stroke-width="2"/>
+                <circle cx="168" cy="43" r="5" fill="#2ee6d6" filter="url(#partBloom)"/>
+                <circle cx="190" cy="43" r="6" fill="#8b5cf6" filter="url(#partBloom)"/>
+                <circle cx="212" cy="43" r="5" fill="#2ee6d6" filter="url(#partBloom)"/>
+                <line x1="173" y1="43" x2="184" y2="43" stroke="#2ee6d6" stroke-width="1.6"/>
+                <line x1="196" y1="43" x2="207" y2="43" stroke="#2ee6d6" stroke-width="1.6"/>
+              </g>
+            </g>
+
+            <!-- EYES SLOT (CineMatch) -->
+            <g class="robot-part" data-part="eyes">
+              <circle class="slot-outline" cx="154" cy="96" r="18"/>
+              <circle class="slot-outline" cx="226" cy="96" r="18"/>
+              <g class="part-solid" filter="url(#partBloom)">
+                <circle cx="154" cy="96" r="18" fill="#0d222c" stroke="var(--robot-accent)" stroke-width="2.5"/>
+                <circle cx="226" cy="96" r="18" fill="#0d222c" stroke="var(--robot-accent)" stroke-width="2.5"/>
+                <g class="unit-pupil">
+                  <circle cx="154" cy="96" r="8.5" fill="var(--robot-accent)"/>
+                  <circle cx="150" cy="92" r="2.8" fill="#ffffff"/>
+                </g>
+                <g class="unit-pupil">
+                  <circle cx="226" cy="96" r="8.5" fill="var(--robot-accent)"/>
+                  <circle cx="222" cy="92" r="2.8" fill="#ffffff"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Friendly smile indicator (lights up on finale) -->
+            <rect id="unit-mouth-bar" x="166" y="122" width="48" height="6" rx="3" fill="#182534"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Conveyor Belt (Milestone 2 populates parts) -->
+      <section class="conveyor-zone" aria-label="Parts Conveyor Belt">
+        <div class="conveyor-header">
+          <span class="conveyor-title">CONVEYOR FEED // SELECT OR DRAG A PART TO UNIT-DEV-01</span>
+          <span id="selected-part-status" class="selected-part-status" aria-live="polite">No part selected</span>
+        </div>
+        <div id="conveyor-viewport" class="conveyor-viewport">
+          <div id="conveyor-belt" class="conveyor-belt" role="list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Slide-in Part Content Panel (Milestone 2) -->
+    <aside id="part-drawer" class="part-drawer" aria-hidden="true" aria-labelledby="drawer-title" tabindex="-1">
+      <div class="drawer-header">
+        <div>
+          <span id="drawer-slot" class="drawer-slot">PART</span>
+          <h2 id="drawer-title" class="drawer-title">Module</h2>
+        </div>
+        <button id="drawer-close" class="icon-close-btn" type="button" aria-label="Close part panel">×</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+
+    <!-- Train the Brain Modal (Milestone 3) -->
+    <div id="brain-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="brain-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="drawer-slot">NEURAL CALIBRATION // PRE-INSTALL</span>
+            <h2 id="brain-modal-title" class="modal-title">Train the Brain</h2>
+          </div>
+          <button id="brain-skip-btn" class="btn btn-ghost btn-small" type="button">Skip training</button>
+        </div>
+        <p class="brain-honest-note">A tiny network running in your browser. Place red and blue dots, then press Train until accuracy reaches 90% to bring NovaSift online.</p>
+        <div id="brain-trainer-mount"></div>
+      </div>
+    </div>
+
+    <!-- Finale Full Signal Modal (Milestone 4) -->
+    <div id="finale-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="finale-title">
+      <div class="modal-card modal-card--wide">
+        <div class="modal-header">
+          <div>
+            <span class="drawer-slot">10 / 10 ONLINE // FULL SIGNAL</span>
+            <h2 id="finale-title" class="modal-title">UNIT-DEV-01 Awakened</h2>
+          </div>
+          <button id="finale-close-btn" class="icon-close-btn" type="button" aria-label="Close Full Signal panel">×</button>
+        </div>
+        <div id="finale-body" class="finale-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Hidden semantic portfolio content for screen readers and search engines -->
+  <section id="sr-portfolio" class="sr-only" aria-label="Full Portfolio Overview"></section>
+
+  <script src="./factory-bg.js" defer></script>
+  <script src="./audio.js" defer></script>
+  <script src="./brain-trainer.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

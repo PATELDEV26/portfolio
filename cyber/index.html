@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE VAULT: Crack the Vault — Dev Patel | Security-Minded Portfolio</title>
+  <meta name="description" content="THE VAULT: Interactive security-minded portfolio game by Dev Patel. Solve five lock puzzles around the vault door to inspect case files and unlock the Secure Channel.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#vault-main">Skip to vault room</a>
+
+  <!-- Always-visible HUD -->
+  <header class="hud-bar" role="banner">
+    <div class="hud-left">
+      <a class="hud-pill" href="../" aria-label="Choose another channel on the main screen">
+        <span aria-hidden="true">←</span> Choose another channel
+      </a>
+      <a class="hud-pill hud-pill--plain" href="./plain/">Skip game: plain view</a>
+    </div>
+
+    <div class="hud-center" aria-live="polite">
+      <span class="access-label" id="access-label">ACCESS LEVEL 0/5</span>
+      <div class="access-pips" id="access-pips" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="access-label">
+        <span class="pip" data-pip="0"></span>
+        <span class="pip" data-pip="1"></span>
+        <span class="pip" data-pip="2"></span>
+        <span class="pip" data-pip="3"></span>
+        <span class="pip" data-pip="4"></span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="mute-btn" class="hud-pill hud-btn" type="button" aria-pressed="true" aria-label="Toggle sound">
+        <span id="mute-icon" aria-hidden="true">🔇</span>
+        <span id="mute-text">Sound: OFF</span>
+      </button>
+      <button id="reduce-btn" class="hud-pill hud-btn" type="button" aria-pressed="false">
+        Reduce effects
+      </button>
+    </div>
+  </header>
+
+  <!-- Boot Screen -->
+  <section id="boot-screen" class="boot-screen" role="dialog" aria-modal="true" aria-labelledby="boot-terminal-text">
+    <div class="boot-terminal-card crt-surface">
+      <div class="boot-top">
+        <span class="boot-dot" aria-hidden="true"></span>
+        <span class="mono-label">CH 02 // THE VAULT TERMINAL</span>
+      </div>
+      <h1 class="boot-heading glitch-heading" data-text="THE VAULT">THE VAULT</h1>
+      <p id="boot-terminal-text" class="boot-type-line" aria-live="polite"></p>
+      <p class="boot-sub">Five locks guard the vault door. Solve any lock in any order to declassify case files and open the Secure Channel.</p>
+      <div class="boot-actions">
+        <button id="boot-start-btn" class="btn btn-primary" type="button">Tap to begin</button>
+        <a class="btn btn-ghost" href="./plain/">Skip game: plain view</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vault Room -->
+  <main id="vault-main" class="vault-main">
+    <canvas id="vault-bg" class="vault-bg" aria-hidden="true"></canvas>
+
+    <div id="vault-room" class="vault-room">
+      <div class="room-top-bar">
+        <div class="crt-wall-monitor crt-surface" aria-hidden="true">
+          <div class="monitor-head">CRT-01 // PERIMETER</div>
+          <div class="monitor-feed" id="monitor-left-feed">
+            <span>GATE: LOCKED</span>
+            <span>LOCAL-FIRST CHECK: OK</span>
+            <span>DEFENSE LAYERS: STANDBY</span>
+          </div>
+        </div>
+
+        <div class="room-title-wrap">
+          <h2 class="room-heading glitch-heading" data-text="CRACK THE VAULT">CRACK THE VAULT</h2>
+          <p id="room-status" class="room-status" aria-live="polite">Select any lock module around the door to begin.</p>
+          <button id="open-secure-btn" class="btn btn-green btn-small" type="button" hidden>Open Secure Channel</button>
+        </div>
+
+        <div class="crt-wall-monitor crt-surface" aria-hidden="true">
+          <div class="monitor-head">CRT-02 // TELEMETRY</div>
+          <div class="monitor-feed" id="monitor-right-feed">
+            <span>KEYCARDS: SEALED</span>
+            <span>SUBJECT: DEV PATEL</span>
+            <span>STATUS: AWAITING OPERATOR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Central Vault Door + 5 Locks + Wires -->
+      <section class="vault-stage" aria-label="Central Vault Door and Five Locks">
+        <!-- SVG Wire Conduits + Round Vault Door -->
+        <svg id="vault-svg" class="vault-svg" viewBox="0 0 820 500" role="img" aria-label="Round vault door connected by wires to five lock modules">
+          <defs>
+            <radialGradient id="vaultMetal" cx="45%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#22272e"/>
+              <stop offset="65%" stop-color="#121519"/>
+              <stop offset="100%" stop-color="#090b0d"/>
+            </radialGradient>
+            <filter id="greenGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background circuit traces from locks to vault center (410, 250) -->
+          <g class="vault-wires">
+            <!-- Lock A (top-left) -->
+            <path id="wire-a" class="wire-trace" d="M 155 110 L 265 110 L 335 180"/>
+            <!-- Lock B (mid-left) -->
+            <path id="wire-b" class="wire-trace" d="M 140 265 L 250 265 L 295 250"/>
+            <!-- Lock C (bottom-center) -->
+            <path id="wire-c" class="wire-trace" d="M 410 435 L 410 365"/>
+            <!-- Lock D (top-right) -->
+            <path id="wire-d" class="wire-trace" d="M 665 110 L 555 110 L 485 180"/>
+            <!-- Lock E (mid-right) -->
+            <path id="wire-e" class="wire-trace" d="M 680 265 L 570 265 L 525 250"/>
+          </g>
+
+          <!-- Vault Frame Housing -->
+          <circle cx="410" cy="240" r="144" fill="#0d1013" stroke="#263038" stroke-width="6"/>
+          <circle cx="410" cy="240" r="130" fill="#050708" stroke="#39ff88" stroke-opacity="0.2" stroke-width="2"/>
+
+          <!-- Hidden interior behind vault door (revealed when door swings open) -->
+          <g class="vault-interior">
+            <circle cx="410" cy="240" r="118" fill="#07150d"/>
+            <text x="410" y="232" text-anchor="middle" fill="#39ff88" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2">VAULT OPEN</text>
+            <text x="410" y="256" text-anchor="middle" fill="#b7f5cf" font-family="JetBrains Mono, monospace" font-size="11">SECURE CHANNEL READY</text>
+          </g>
+
+          <!-- Swinging Round Vault Door -->
+          <g id="vault-door-leaf" class="vault-door-leaf">
+            <circle cx="410" cy="240" r="126" fill="url(#vaultMetal)" stroke="#38444d" stroke-width="4"/>
+            <circle cx="410" cy="240" r="106" fill="none" stroke="#242c33" stroke-width="2" stroke-dasharray="10 6"/>
+
+            <!-- 5 Bolt Indicators around door rim -->
+            <circle class="door-bolt" data-bolt="a" cx="348" cy="166" r="7"/>
+            <circle class="door-bolt" data-bolt="b" cx="316" cy="240" r="7"/>
+            <circle class="door-bolt" data-bolt="c" cx="410" cy="336" r="7"/>
+            <circle class="door-bolt" data-bolt="d" cx="472" cy="166" r="7"/>
+            <circle class="door-bolt" data-bolt="e" cx="504" cy="240" r="7"/>
+
+            <!-- Master Lock Wheel -->
+            <g id="master-lock-wheel" class="master-lock-wheel">
+              <circle cx="410" cy="240" r="46" fill="#0d1114" stroke="#ff6a1a" stroke-width="3"/>
+              <line x1="410" y1="196" x2="410" y2="284" stroke="#39ff88" stroke-opacity="0.55" stroke-width="3"/>
+              <line x1="366" y1="240" x2="454" y2="240" stroke="#39ff88" stroke-opacity="0.55" stroke-width="3"/>
+              <circle cx="410" cy="240" r="14" fill="#181f26" stroke="#ff6a1a" stroke-width="2.5"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- 5 Interactive Lock Buttons positioned around the door -->
+        <div class="lock-nodes-layer">
+          <button type="button" class="lock-node lock-pos-a" data-lock="a">
+            <span class="lock-code">LOCK 01 // WIRE</span>
+            <span class="lock-name">Wire Routing</span>
+            <span class="lock-state">SEALED</span>
+          </button>
+
+          <button type="button" class="lock-node lock-pos-b" data-lock="b">
+            <span class="lock-code">LOCK 02 // INBOX</span>
+            <span class="lock-name">Inbox Inspector</span>
+            <span class="lock-state">SEALED</span>
+          </button>
+
+          <button type="button" class="lock-node lock-pos-c" data-lock="c">
+            <span class="lock-code">LOCK 03 // ROUTE</span>
+            <span class="lock-name">Packet Route</span>
+            <span class="lock-state">SEALED</span>
+          </button>
+
+          <button type="button" class="lock-node lock-pos-d" data-lock="d">
+            <span class="lock-code">LOCK 04 // CIPHER</span>
+            <span class="lock-name">Cipher Wheel</span>
+            <span class="lock-state">SEALED</span>
+          </button>
+
+          <button type="button" class="lock-node lock-pos-e" data-lock="e">
+            <span class="lock-code">LOCK 05 // GATES</span>
+            <span class="lock-name">Logic Gates</span>
+            <span class="lock-state">SEALED</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Certificate Keycards Rack -->
+      <section class="keycard-section" aria-label="Security Keycards (Certificates)">
+        <div class="keycard-header">
+          <span class="mono-label">KEYCARD RACK // CERTIFICATES</span>
+          <span id="keycard-hint" class="keycard-hint">Unlock any lock to issue certificate keycards.</span>
+        </div>
+        <div id="keycard-rack" class="keycard-rack"></div>
+      </section>
+    </div>
+
+    <!-- Zoomed-In CRT Puzzle Modal -->
+    <div id="puzzle-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="puzzle-title">
+      <div class="modal-card crt-surface">
+        <div class="modal-header">
+          <div>
+            <span id="puzzle-code" class="mono-label">LOCK // CRT</span>
+            <h2 id="puzzle-title" class="modal-title">Puzzle</h2>
+            <p id="puzzle-hint" class="puzzle-hint"></p>
+          </div>
+          <div class="modal-head-actions">
+            <button id="puzzle-skip-btn" class="btn btn-ghost btn-small" type="button">Skip puzzle</button>
+            <button id="puzzle-close-btn" class="icon-close-btn" type="button" aria-label="Close puzzle">×</button>
+          </div>
+        </div>
+        <div id="puzzle-mount" class="puzzle-mount"></div>
+      </div>
+    </div>
+
+    <!-- Slide-in Case File Drawer -->
+    <aside id="case-drawer" class="case-drawer" aria-hidden="true" aria-labelledby="case-title" tabindex="-1">
+      <div class="drawer-header">
+        <div>
+          <span class="declassified-stamp" id="case-stamp">DECLASSIFIED</span>
+          <h2 id="case-title" class="drawer-title">Case File</h2>
+        </div>
+        <button id="case-close-btn" class="icon-close-btn" type="button" aria-label="Close case file">×</button>
+      </div>
+      <div id="case-body" class="drawer-body"></div>
+    </aside>
+
+    <!-- Finale: Secure Channel Modal -->
+    <div id="finale-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="finale-title">
+      <div class="modal-card modal-card--wide crt-surface">
+        <div class="modal-header">
+          <div>
+            <span class="declassified-stamp">5 / 5 UNLOCKED // MASTER ACCESS</span>
+            <h2 id="finale-title" class="modal-title">SECURE CHANNEL</h2>
+          </div>
+          <button id="finale-close-btn" class="icon-close-btn" type="button" aria-label="Close Secure Channel">×</button>
+        </div>
+        <div id="finale-body" class="finale-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Hidden semantic portfolio content for screen readers & search engines -->
+  <section id="sr-portfolio" class="sr-only" aria-label="Full Portfolio Overview"></section>
+
+  <script src="./vault-bg.js" defer></script>
+  <script src="./audio.js" defer></script>
+  <script src="./puzzles.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

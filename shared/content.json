@@ -1,0 +1,185 @@
+{
+  "name": "Dev Patel",
+  "role": "Aspiring AI Engineer | Full-Stack Developer",
+  "location": "Vadodara, Gujarat, India",
+  "summary": "4th-year CSE student at Parul University moving toward AI engineering, backed by a habit of actually shipping things. Over the past year I've independently built six full-stack projects end-to-end — including CineMatch, a content-based recommender using cosine similarity across genre, cast and director features. I'm now deliberately building out my AI/ML foundation through hands-on coursework in generative AI and prompt engineering, and I'm looking for an internship where I can apply both my software engineering base and growing AI skillset from day one.",
+  "education": [
+    {
+      "degree": "B.Tech — Computer Science Engineering",
+      "institution": "Parul University",
+      "location": "Vadodara, Gujarat",
+      "dates": "2023 – 2027",
+      "yearOfStudy": "4th-year (final-year) CSE student",
+      "relevantCoursework": [
+        "Data Structures & Algorithms",
+        "DBMS",
+        "Operating Systems",
+        "Computer Networks",
+        "OOP"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Freelance Web Developer",
+      "dates": "2024 – Present",
+      "highlights": [
+        "Delivered small client projects — landing pages, portfolio sites, simple tools — owning the process from initial brief through deployment",
+        "Developed strong client communication and iteration skills, translating vague requirements into working products"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "channel": "CH 01",
+      "name": "CineMatch",
+      "description": "Content-based movie recommender using cosine similarity across genre, cast and director features to generate personalized suggestions. Pulled live metadata from the TMDB API; validated recommendation quality through informal testing with friends.",
+      "tech": ["Python", "Pandas", "TMDB API"],
+      "github": "https://github.com/PATELDEV26/cinematch",
+      "live": ""
+    },
+    {
+      "channel": "CH 02",
+      "name": "VisualDSA",
+      "description": "Interactive visualizer for 10+ sorting and graph algorithms (bubble, merge, quick sort, BFS, DFS, Dijkstra) with adjustable animation speed. Built using the Canvas API, optimized to stay smooth on lower-end machines; used personally for exam prep.",
+      "tech": ["JavaScript", "HTML5 Canvas", "CSS3"],
+      "github": "https://github.com/PATELDEV26/VisualDSA",
+      "live": ""
+    },
+    {
+      "channel": "CH 03",
+      "name": "DevBoard",
+      "description": "Personal developer dashboard visualizing GitHub activity — commits, repos, and languages — in one view. Implemented OAuth token auth for API access; first project with a properly componentized React structure.",
+      "tech": ["React.js", "GitHub REST API", "Chart.js"],
+      "github": "https://github.com/PATELDEV26/Devboard",
+      "live": ""
+    },
+    {
+      "channel": "CH 04",
+      "name": "NeonTalk",
+      "description": "Full-stack real-time chat application with multi-room support, built to understand bi-directional communication. Handled concurrent users, room join/leave events, and message broadcasting with consistently low local latency.",
+      "tech": ["Node.js", "Express", "Socket.io"],
+      "github": "https://github.com/PATELDEV26/NeonTalk",
+      "live": ""
+    },
+    {
+      "channel": "CH 05",
+      "name": "RetroScrape",
+      "description": "CLI web scraping tool automating configuration, parsing, and export to JSON/CSV in a single command.",
+      "tech": ["Python", "BeautifulSoup", "Requests"],
+      "github": "https://github.com/PATELDEV26/RetroScrape",
+      "live": ""
+    },
+    {
+      "channel": "CH 06",
+      "name": "Litera",
+      "description": "Framework-free book discovery platform for searching titles and managing a personal reading list, under 400 lines of vanilla JS.",
+      "tech": ["JavaScript", "Open Library API"],
+      "github": "https://github.com/PATELDEV26/Litera",
+      "live": ""
+    },
+    {
+      "channel": "CH 07",
+      "name": "NovaSift",
+      "description": "An intelligent desktop client that uses AI to automatically categorize, triage, and organize your Gmail inbox.",
+      "tech": ["Electron", "React", "TypeScript", "SQLite", "Gmail API"],
+      "github": "https://github.com/PATELDEV26/novasift",
+      "live": ""
+    },
+    {
+      "channel": "IN PROGRESS",
+      "name": "SiftShield",
+      "status": "IN PROGRESS",
+      "description": "Defensive, switchable 5-layer prompt-injection firewall (sanitizer, heuristics, TF-IDF/LSA classifier, policy layer, output filter) and evaluation harness for an LLM-powered email assistant.",
+      "tech": ["Python", "FastAPI", "scikit-learn", "NumPy", "React"],
+      "github": "",
+      "live": ""
+    }
+  ],
+  "skills": {
+    "Most days": [
+      "Python",
+      "JavaScript (ES6+)",
+      "React.js",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Linux CLI",
+      "npm"
+    ],
+    "In projects": [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Socket.io",
+      "WebSockets",
+      "Vanilla JS",
+      "Anime.js",
+      "Canvas API",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Web Scraping",
+      "Recommender Systems (cosine similarity)",
+      "MongoDB",
+      "Figma"
+    ],
+    "Coursework": [
+      "C",
+      "C++",
+      "SQL (basics)",
+      "DSA",
+      "OOP",
+      "OS",
+      "DBMS",
+      "Computer Networks",
+      "System Design basics"
+    ],
+    "Training": [
+      "Generative AI Concepts",
+      "Prompt Engineering",
+      "AWS (Prompt Engineering)"
+    ]
+  },
+  "certificates": [
+    {
+      "title": "Foundations of Prompt Engineering",
+      "issuer": "AWS Training & Certification",
+      "date": "2026"
+    },
+    {
+      "title": "What Is Generative AI?",
+      "issuer": "LinkedIn Learning",
+      "date": "2026"
+    },
+    {
+      "title": "Kaggle — Python",
+      "issuer": "Colin Morris & Alexis Cook, Kaggle",
+      "date": "May 2024"
+    },
+    {
+      "title": "Kaggle — Intro to Programming",
+      "issuer": "Alexis Cook, Head of Kaggle Learn, Kaggle",
+      "date": "May 2024"
+    }
+  ],
+  "inProgressCoursework": [
+    "Google AI",
+    "IBM AI Fundamentals",
+    "Microsoft Azure AI Fundamentals"
+  ],
+  "additionalNotes": [
+    "All projects above were built independently — no step-by-step tutorials, no starter templates",
+    "Comfortable reading documentation and problem-solving independently; most skills were learned by building, breaking, and fixing",
+    "Actively exploring system design and competitive programming to strengthen core problem-solving"
+  ],
+  "links": {
+    "github": "https://github.com/PATELDEV26",
+    "linkedin": "https://www.linkedin.com/in/dev-patel-66363b257",
+    "email": "pateldev2317@gmail.com",
+    "resume": "/resume/Dev_Patel_Resume.pdf"
+  }
+}
